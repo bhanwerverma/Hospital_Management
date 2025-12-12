@@ -1,0 +1,227 @@
+  <div
+    class="container-fluid d-flex justify-content-center align-items-center vh-100 Big"
+  >
+    <div class="login-card">
+      <div class="text-center mb-3 login-logo">SignUp</div>
+
+      <form
+        [formGroup]="RegistrationForm"
+        (ngSubmit)="OnSubmit(RegistrationForm)"
+      >
+        <div
+          class="row justify-content-center align-items-center g-2"
+        >
+          <div class="mb-3">
+          <label class="form-label">FirstName</label>
+          <input
+            type="email"
+            class="form-control"
+            placeholder="Enter UserName"
+            formControlName="FirstName"
+          />
+          <div
+            *ngIf="
+              (RegistrationForm.get('FirstName')?.invalid &&
+                RegistrationForm.get('FirstName')?.dirty) ||
+              RegistrationForm.get('FirstName')?.touched
+            "
+            class="text-danger"
+          >
+            <div *ngIf="RegistrationForm.get('FirstName')?.errors?.['required']">
+              *FirstName is required.
+            </div>
+            <div *ngIf="RegistrationForm.get('FirstName')?.errors?.['minlength']">
+              *Minimum 3 characters required.
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">LastName</label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Enter LastName"
+            formControlName="LastName"
+          />
+          <div
+            *ngIf="
+              (RegistrationForm.get('LastName')?.invalid &&
+                RegistrationForm.get('LastName')?.dirty) ||
+              RegistrationForm.get('LastName')?.touched
+            "
+            class="text-danger"
+          >
+            <div *ngIf="RegistrationForm.get('LastName')?.errors?.['required']">
+              *LastName is required.
+            </div>
+            <div *ngIf="RegistrationForm.get('LastName')?.errors?.['minlength']">
+              *Minimum 3 characters required.
+            </div>
+          </div>
+        </div>
+        </div>
+        
+
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input
+            type="email"
+            class="form-control"
+            placeholder="Enter Email Address"
+            formControlName="Email"
+          />
+          <div
+            *ngIf="
+              (RegistrationForm.get('Email')?.invalid &&
+                RegistrationForm.get('Email')?.dirty) ||
+              RegistrationForm.get('Email')?.touched
+            "
+            class="text-danger"
+          >
+            <div *ngIf="RegistrationForm.get('Email')?.errors?.['required']">
+              *Email is required
+            </div>
+            <div *ngIf="RegistrationForm.get('Email')?.errors?.['pattern']">
+              *pls Enter Valid Email
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input
+            type="password"
+            class="form-control"
+            placeholder="Enter Password"
+            formControlName="Password"
+          />
+          <div
+            *ngIf="
+              (RegistrationForm.get('Password')?.invalid &&
+                RegistrationForm.get('Password')?.dirty) ||
+              RegistrationForm.get('Password')?.touched
+            "
+            class="text-danger"
+          >
+            <div
+              *ngIf="RegistrationForm.get('Password')?.errors?.['required']"
+            >
+              *Password is required
+            </div>
+          </div>
+        </div>
+
+        <!-- <div class="mb-3">
+          <label class="form-label">Address</label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Enter Address"
+            formControlName="Address"
+          />
+          <div
+            *ngIf="
+              (RegistrationForm.get('Address')?.invalid &&
+                RegistrationForm.get('Address')?.dirty) ||
+              RegistrationForm.get('Address')?.touched
+            "
+            class="text-danger"
+          >
+            <div *ngIf="RegistrationForm.get('Address')?.errors?.['required']">
+              *Address is required
+            </div>
+          </div>
+        </div> -->
+
+        <!-- <div class="mb-3">
+          <label class="form-label">Gender</label>
+          <select formControlName="Gender" class="form-control">
+            <option value="">Select Role</option>
+            <option *ngFor="let g of GenderList" [value]="g.toString()">
+              {{ g }}
+            </option>
+          </select>
+        </div> -->
+
+        <div class="mb-3">
+          <label class="form-label">Role</label>
+          <select formControlName="RoleID" class="form-control">
+            <option value="">Select Role</option>
+            <option *ngFor="let role of Role" [value]="role.roleID">
+              {{ role.roleName }}
+            </option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">PhoneNumber</label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Enter PhoneNumber"
+            formControlName="PhoneNumber"
+          />
+          <div
+            *ngIf="
+              (RegistrationForm.get('PhoneNumber')?.invalid &&
+                RegistrationForm.get('PhoneNumber')?.dirty) ||
+              RegistrationForm.get('PhoneNumber')?.touched
+            "
+            class="text-danger"
+          >
+            <div
+              *ngIf="RegistrationForm.get('PhoneNumber')?.errors?.['required']"
+            >
+              *PhoneNumber is required
+            </div>
+
+            <div *ngIf="RegistrationForm.get('PhoneNumber')?.errors?.['pattern']">
+              *Enter valid 10-digit phone number.
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">D.O.B</label>
+          <input
+            type="date"
+            class="form-control"
+            formControlName="DateOfBirth"
+          />
+          <div
+            *ngIf="
+              (RegistrationForm.get('DateOfBirth')?.invalid &&
+                RegistrationForm.get('DateOfBirth')?.dirty) ||
+              RegistrationForm.get('DateOfBirth')?.touched
+            "
+            class="text-danger"
+          >
+            <div
+              *ngIf="RegistrationForm.get('DateOfBirth')?.errors?.['required']"
+            >
+              *DateOfBirth is required
+            </div>
+
+            <div *ngIf="RegistrationForm.get('DateOfBirth')?.errors?.['pattern']">
+              *InValid D.O.B.
+            </div>
+          </div>
+        </div>
+
+        <button
+          class="btn btn-primary w-100 mb-2"
+          type="submit"
+          [disabled]="!RegistrationForm.valid"
+        >
+          Sign Up
+        </button>
+
+        <div class="text-center">
+          <a routerLink="/auth" class="text-decoration-none"
+            >Click here for Login</a
+          >
+        </div>
+      </form>
+    </div>
+  </div>

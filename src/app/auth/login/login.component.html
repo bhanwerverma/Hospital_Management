@@ -1,0 +1,63 @@
+<div
+  class="container-fluid d-flex justify-content-center align-items-center vh-100 Big"
+>
+  <div class="login-card">
+    <div class="text-center mb-3 login-logo">Login</div>
+
+    <form [formGroup]="UserLoginForm" (ngSubmit)="OnSubmit(UserLoginForm)">
+      <div class="mb-3">
+        <label class="form-label">Email address</label>
+        <input
+          type="email"
+          class="form-control"
+          placeholder="Enter email"
+          formControlName="Email"
+        />
+        <div
+          *ngIf="
+            (UserLoginForm.get('Email')?.invalid &&
+              UserLoginForm.get('Email')?.dirty) ||
+            UserLoginForm.get('Email')?.touched
+          "
+          class="text-danger"
+        >
+          <div *ngIf="UserLoginForm.get('Email')?.errors?.['required']">
+            *Email is required.
+          </div>
+          <div *ngIf="UserLoginForm.get('Email')?.errors?.['email']"> 
+            *Pls Enter Valid Email Address</div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input
+          type="password"
+          class="form-control"
+          placeholder="Enter password"
+          formControlName="Password"
+        />
+        <div *ngIf="UserLoginForm.get('Password')?.invalid && UserLoginForm.get('Password')?.dirty || UserLoginForm.get('Password')?.touched " class="text-danger">
+            <div *ngIf="UserLoginForm.get('Password')?.errors?.['required']">*Password is required</div>
+            
+        </div>
+      </div>
+
+      <button
+        class="btn btn-primary w-100 mb-2"
+        type="submit"
+        [disabled]="!UserLoginForm.valid"
+      >
+        Login
+      </button>
+
+      <div class="text-center">
+        <a href="#" class="text-decoration-none">Forgot Password?</a>
+      </div>
+      <div class="text-center">
+        <a routerLink="/auth/register" class="text-decoration-none" >Click for New User</a>
+      </div>
+
+    </form>
+  </div>
+</div>

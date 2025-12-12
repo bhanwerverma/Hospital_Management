@@ -1,0 +1,86 @@
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+  <div class="container-fluid">
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold fs-4">
+      <i class="bi bi-hospital-fill"></i> Head Admin Panel
+    </a>
+
+    <!-- Mobile Toggle -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#headAdminNav"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Nav Items -->
+    <div class="collapse navbar-collapse" id="headAdminNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLink="DashBoard"
+            routerLinkActive="active-link"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            <i class="bi bi-speedometer2"></i> Dashboard
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="Hospital_List">
+            <i class="bi bi-building"></i> Hospitals
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="Add_Hospital">
+            <i class="bi bi-plus-square"></i> Add Hospital
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="Department">
+            <i class="bi bi-diagram-3"></i> Departments
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="Staff">
+            <i class="bi bi-people"></i> Doctors & Staff
+          </a>
+        </li>
+      </ul>
+
+      <!-- Right Side -->
+      <div class="d-flex align-items-center">
+        <!-- Profile Dropdown -->
+        <div class="dropdown me-3">
+          <button
+            class="btn btn-light dropdown-toggle"
+            data-bs-toggle="dropdown"
+          >
+            <i class="bi bi-person-circle"></i> Profile
+          </button>
+
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" [routerLink]="['Hospital_Setting']" routerLinkActive="router-link-active"   >Settings</a></li>
+            <li><a class="dropdown-item" routerlink = ''>Account</a></li>
+            <li><hr class="dropdown-divider" /></li>
+            <li>
+              <button class="dropdown-item text-danger" (click)="logout()">
+                Logout
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+<router-outlet/>
